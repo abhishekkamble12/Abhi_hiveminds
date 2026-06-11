@@ -7,10 +7,11 @@ import os
 from dotenv import load_dotenv
 
 from app.core.config import settings
-from app.core.database import engine, Base
+from app.core.database import engine, Base, SyncSessionLocal
 from app.api.v1.api import api_router
 from app.core.redis import redis_client
 from app.core.websocket import websocket_router
+from app.services.seed import seed_database
 
 load_dotenv()
 
@@ -21,15 +22,22 @@ async def lifespan(app: FastAPI):
     try:
         async with engine.begin() as conn:
             await conn.run_sync(Base.metadata.create_all)
-        print("✅ Database tables created successfully")
+        print("SUCCESS: Database tables created successfully")
+        
+        # Seed database
+        try:
+            with SyncSessionLocal() as db_session:
+                seed_database(db_session)
+        except Exception as seed_err:
+            print(f"WARNING: Database seeding warning: {seed_err}")
     except Exception as e:
-        print(f"⚠️ Database initialization warning: {e}")
+        print(f"WARNING: Database initialization warning: {e}")
 
     try:
         await redis_client.ping()
-        print("✅ Redis connected successfully")
+        print("SUCCESS: Redis connected successfully")
     except Exception as e:
-        print(f"⚠️ Redis connection warning: {e}")
+        print(f"WARNING: Redis connection warning: {e}")
 
     yield
 

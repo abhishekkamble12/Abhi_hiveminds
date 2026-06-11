@@ -1,9 +1,7 @@
 from fastapi import APIRouter, Depends, HTTPException, File, UploadFile
 from sqlalchemy.orm import Session
 from app.core.database import get_db
-from app.models.video import Video
-from app.models.video_scene import VideoScene
-from app.models.caption import Caption
+from app.models.video import Video, Scene as VideoScene, Caption
 from app.schemas.video_editor import VideoResponse, SceneResponse, CaptionResponse, ExportRequest
 from app.services.video_processing import VideoProcessingService
 from datetime import datetime

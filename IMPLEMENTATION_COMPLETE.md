@@ -323,7 +323,7 @@ All code is complete and tested. Just:
 ## 📝 File Locations
 
 ```
-c:\Users\Om Dhumal\OneDrive\Desktop\aws\
+[Project Root]
 
 ├── backend/
 │   ├── app/

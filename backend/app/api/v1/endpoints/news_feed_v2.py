@@ -2,8 +2,7 @@ from fastapi import APIRouter, Depends, HTTPException, Query
 from sqlalchemy.orm import Session
 from sqlalchemy import select
 from app.core.database import get_db
-from app.models.article import Article
-from app.models.article_tag import ArticleTag
+from app.models.article import Article, ArticleTag
 from app.models.user_behavior import UserBehavior
 from app.models.user_preferences import UserPreferences
 from app.schemas.news_feed import (

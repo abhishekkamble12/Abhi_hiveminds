@@ -71,16 +71,27 @@ Every module feeds the others.
 
 ## 🚀 Quick Start
 
+The backend runs in **Zero-Configuration Mode** by default, using a local SQLite database and an in-memory Redis mock fallback. The database is auto-created and pre-seeded with beautiful driver profiles and telemetry data on first startup.
+
+### Running Backend
 ```bash
-# Backend
 cd backend
 pip install -r requirements.txt
 python run.py
+```
+*The backend API will run at http://localhost:8000. You can browse the interactive API docs at http://localhost:8000/docs.*
 
-# Frontend
+### Running Frontend
+```bash
 npm install
 npm run dev
 ```
+
+### 🔐 Default Seed Credentials
+For testing authenticated features and dashboards:
+- **Username**: `racing_driver`
+- **Email**: `driver@racing.com`
+- **Password**: `secure_password`
 
 ## 🎯 Key Features
 

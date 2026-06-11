@@ -1,10 +1,13 @@
-#!/usr/bin/env python3
-"""
-Racing Demo Backend - Development Server
-"""
+import os
+import sys
+
+# Force working directory to backend root
+backend_dir = os.path.dirname(os.path.abspath(__file__))
+os.chdir(backend_dir)
+if backend_dir not in sys.path:
+    sys.path.insert(0, backend_dir)
 
 import uvicorn
-import os
 from dotenv import load_dotenv
 
 load_dotenv()

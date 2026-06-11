@@ -26,13 +26,17 @@ High-performance FastAPI backend for the motorsport-inspired frontend demo. Buil
 - **WebSockets**: Native FastAPI WebSocket support
 - **Testing**: Pytest with async support
 
-## 🚀 Quick Start
+## 🚀 Quick Start (Zero-Configuration Mode)
+
+To make review and testing as simple as possible, the backend runs out-of-the-box in **Zero-Configuration Mode**:
+- **SQLite Database**: Enabled by default, auto-created and migrated on launch.
+- **Mock Redis Fallback**: If a local Redis server is not running, the backend automatically falls back to an in-memory Redis mock cache.
+- **Auto-Seeding**: On first run, the database is pre-seeded with driver profiles, telemetry logs, content campaigns, social media posts, news feed data, and user preferences so all frontend views show complete and beautiful mock data instantly.
 
 ### Prerequisites
 
 - Python 3.11+
-- PostgreSQL 14+
-- Redis 6+
+- *(Optional)* PostgreSQL 14+ and Redis 6+ (if you wish to test with production databases)
 
 ### Installation
 
@@ -55,7 +59,7 @@ High-performance FastAPI backend for the motorsport-inspired frontend demo. Buil
 4. **Set up environment variables**:
    ```bash
    cp .env.example .env
-   # Edit .env with your database and Redis credentials
+   # Edit .env with your database and Redis credentials (optional, default uses SQLite and mock Redis)
    ```
 
 5. **Run the development server**:
